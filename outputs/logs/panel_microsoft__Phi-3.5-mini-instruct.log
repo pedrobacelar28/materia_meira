@@ -1,0 +1,21 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:02,  4.35it/s]Fetching 13 files:  38%|███▊      | 5/13 [00:00<00:00, 16.79it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 16.45it/s]Fetching 13 files:  77%|███████▋  | 10/13 [00:00<00:00, 16.80it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:20<00:00, 16.80it/s]Fetching 13 files:  92%|█████████▏| 12/13 [01:31<00:13, 13.98s/it]Fetching 13 files: 100%|██████████| 13/13 [01:51<00:00, 15.18s/it]Fetching 13 files: 100%|██████████| 13/13 [01:51<00:00,  8.59s/it]
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Loading weights:   0%|          | 0/195 [00:00<?, ?it/s]Loading weights:   8%|▊         | 16/195 [00:00<00:01, 130.21it/s]Loading weights:  18%|█▊        | 35/195 [00:00<00:00, 161.19it/s]Loading weights:  27%|██▋       | 52/195 [00:00<00:00, 161.43it/s]Loading weights:  35%|███▌      | 69/195 [00:00<00:00, 133.33it/s]Loading weights:  43%|████▎     | 83/195 [00:00<00:00, 135.28it/s]Loading weights:  54%|█████▍    | 105/195 [00:00<00:00, 145.07it/s]Loading weights:  62%|██████▏   | 121/195 [00:00<00:00, 131.86it/s]Loading weights:  75%|███████▌  | 147/195 [00:00<00:00, 157.69it/s]Loading weights:  86%|████████▌ | 168/195 [00:01<00:00, 158.51it/s]Loading weights:  97%|█████████▋| 189/195 [00:01<00:00, 157.39it/s]Loading weights: 100%|██████████| 195/195 [00:01<00:00, 154.67it/s]
+letter ids: {'A': [319, 29909], 'B': [350, 29933], 'C': [315, 29907], 'D': [360, 29928]}
+exemplo de prompt:
+<|user|>
+Classify the topic of this news article.
+
+Text: Gurkhas win citizenship fight The Gurkhas who have served in the British Army have won an historic fight to be allowed to apply for British citizenship. The decision comes after a lengthy fight by the Nepalese soldiers for the right to
+
+Options:
+A. World
+B. Sports
+C. Business
+D. Sci/Tech
+
+Answer with the letter of the correct option only.<|end|>
+<|assistant|>
+
+[panel microsoft/Phi-3.5-mini-instruct R1] 700 linhas em 14s -> panel_microsoft__Phi-3.5-mini-instruct.parquet; acc=0.807 massa=1.000

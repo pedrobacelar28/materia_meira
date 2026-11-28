@@ -1,0 +1,80 @@
+seed: 2026
+
+dataset:
+  hf_id: fancyzhx/ag_news
+  classes: [World, Sports, Business, Sci/Tech]   # índices 0..3 do dataset
+  pilot_per_class: 25
+  main_per_class: 150
+
+conditions:
+  default: T1-L1-O1
+  templates:
+    T1: "Classify the topic of this news article."
+    T2: "What is the main subject of the following news story?"
+    T3: "You are a news editor. Assign this article to one section of the newspaper."
+    T4: "Topic of this text?"
+  labelsets:          # sempre na ordem canônica [World, Sports, Business, Sci/Tech]
+    L1: ["World", "Sports", "Business", "Sci/Tech"]
+    L2: ["International news", "Sport", "Economy and finance", "Science and technology"]
+  orders:             # classe canônica exibida nas posições A, B, C, D
+    O1: [0, 1, 2, 3]
+    O2: [3, 2, 1, 0]
+
+repetitions:          # só na condição padrão
+  R1: {batch_size: 16, shuffle_seed: null}
+  R2: {batch_size: 16, shuffle_seed: null}
+  R3: {batch_size: 7, shuffle_seed: 31}
+
+llm_prompt: |-
+  {instruction}
+
+  Text: {text}
+
+  Options:
+  A. {opt_A}
+  B. {opt_B}
+  C. {opt_C}
+  D. {opt_D}
+
+  Answer with the letter of the correct option only.
+
+protagonists:
+  LLM:
+    model_id: Qwen/Qwen3-14B            # D1; AWQ inviável (gptqmodel exige torch>=2.15) -> NF4 via bitsandbytes
+    quant: 4bit
+    fallback: [Qwen/Qwen3-8B, 8bit]
+  LAYA:
+    model_id: convaiinnovations/laya
+
+panel:
+  min_accuracy: 0.35
+  llms:                                  # [id, quantização]
+    - [HuggingFaceTB/SmolLM2-360M-Instruct, none]
+    - [HuggingFaceTB/SmolLM2-1.7B-Instruct, none]
+    - [allenai/OLMo-2-0425-1B-Instruct, none]
+    - [tiiuae/Falcon3-1B-Instruct, none]
+    - [ibm-granite/granite-3.3-2b-instruct, none]
+    - [tiiuae/Falcon3-3B-Instruct, none]
+    - [microsoft/Phi-3.5-mini-instruct, none]
+    - [microsoft/Phi-4-mini-instruct, none]
+    - [mistralai/Mistral-7B-Instruct-v0.3, 8bit]
+    - [allenai/OLMo-2-1124-7B-Instruct, 8bit]
+    - [tiiuae/Falcon3-7B-Instruct, 8bit]
+    - [ibm-granite/granite-3.3-8b-instruct, 8bit]
+  nli:
+    - facebook/bart-large-mnli
+    - MoritzLaurer/deberta-v3-base-zeroshot-v2.0
+  tfidf_lr_per_class: [10, 50, 200, 1000]
+  nb_per_class: [50]
+  emb_lr:
+    model: sentence-transformers/all-MiniLM-L6-v2
+    per_class: [50]
+
+analysis:
+  bootstrap_B: 1000
+  bootstrap_seed: 4242
+  clip_eps: 1.0e-6
+  ece_bins: 15
+  rasch_prior_sd: 3.0
+  reliability_target: 0.80
+  n_divergent: 20

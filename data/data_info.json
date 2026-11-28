@@ -1,0 +1,15 @@
+{
+  "test_rows": 7600,
+  "test_modified_by_cleaning": 3966,
+  "dup_in_test": 1,
+  "test_in_train": 30,
+  "eligible": 7569,
+  "pilot": 100,
+  "main": 600,
+  "main_split": {
+    "calib": 300,
+    "test": 300
+  },
+  "train_clean": 119970,
+  "sha256_main": "c41346621174bd7e"
+}

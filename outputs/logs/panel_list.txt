@@ -1,0 +1,12 @@
+HuggingFaceTB/SmolLM2-360M-Instruct none
+HuggingFaceTB/SmolLM2-1.7B-Instruct none
+allenai/OLMo-2-0425-1B-Instruct none
+tiiuae/Falcon3-1B-Instruct none
+ibm-granite/granite-3.3-2b-instruct none
+tiiuae/Falcon3-3B-Instruct none
+microsoft/Phi-3.5-mini-instruct none
+microsoft/Phi-4-mini-instruct none
+mistralai/Mistral-7B-Instruct-v0.3 8bit
+allenai/OLMo-2-1124-7B-Instruct 8bit
+tiiuae/Falcon3-7B-Instruct 8bit
+ibm-granite/granite-3.3-8b-instruct 8bit

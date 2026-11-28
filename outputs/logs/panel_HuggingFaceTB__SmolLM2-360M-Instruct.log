@@ -1,0 +1,21 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 804.20it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 191/290 [00:00<00:00, 1447.44it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1844.42it/s]
+letter ids: {'A': [49, 330], 'B': [50, 389], 'C': [51, 340], 'D': [52, 422]}
+exemplo de prompt:
+<|im_start|>system
+You are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>
+<|im_start|>user
+Classify the topic of this news article.
+
+Text: Gurkhas win citizenship fight The Gurkhas who have served in the British Army have won an historic fight to be allowed to apply for British citizenship. The decision comes after a lengthy fight by the Nepalese soldiers for the right to
+
+Options:
+A. World
+B. Sports
+C. Business
+D. Sci/Tech
+
+Answer with the letter of the correct option only.<|im_end|>
+<|im_start|>assistant
+
+[panel HuggingFaceTB/SmolLM2-360M-Instruct R1] 700 linhas em 4s -> panel_HuggingFaceTB__SmolLM2-360M-Instruct.parquet; acc=0.219 massa=0.951

@@ -1,0 +1,22 @@
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:   9%|▉         | 1/11 [00:00<00:02,  4.31it/s]Fetching 11 files:  36%|███▋      | 4/11 [00:00<00:00, 13.03it/s]Fetching 11 files:  55%|█████▍    | 6/11 [00:00<00:00, 14.73it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:00<00:00, 13.29it/s]Fetching 11 files:  91%|█████████ | 10/11 [00:07<00:01,  1.34s/it]Fetching 11 files: 100%|██████████| 11/11 [01:18<00:00, 15.30s/it]Fetching 11 files: 100%|██████████| 11/11 [01:18<00:00,  7.13s/it]
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 64/362 [00:00<00:00, 612.82it/s]Loading weights:  35%|███▍      | 126/362 [00:00<00:00, 472.15it/s]Loading weights:  49%|████▊     | 176/362 [00:00<00:00, 468.95it/s]Loading weights:  62%|██████▏   | 225/362 [00:00<00:00, 467.72it/s]Loading weights:  75%|███████▌  | 273/362 [00:00<00:00, 416.51it/s]Loading weights:  90%|████████▉ | 324/362 [00:00<00:00, 434.15it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 455.53it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+letter ids: {'A': [51, 399], 'B': [52, 551], 'C': [53, 390], 'D': [54, 475]}
+exemplo de prompt:
+<|start_of_role|>system<|end_of_role|>Knowledge Cutoff Date: April 2024.
+Today's Date: November 26, 2026.
+You are Granite, developed by IBM. You are a helpful AI assistant.<|end_of_text|>
+<|start_of_role|>user<|end_of_role|>Classify the topic of this news article.
+
+Text: Gurkhas win citizenship fight The Gurkhas who have served in the British Army have won an historic fight to be allowed to apply for British citizenship. The decision comes after a lengthy fight by the Nepalese soldiers for the right to
+
+Options:
+A. World
+B. Sports
+C. Business
+D. Sci/Tech
+
+Answer with the letter of the correct option only.<|end_of_text|>
+<|start_of_role|>assistant<|end_of_role|>
+[panel ibm-granite/granite-3.3-2b-instruct R1] 700 linhas em 13s -> panel_ibm-granite__granite-3.3-2b-instruct.parquet; acc=0.850 massa=0.999

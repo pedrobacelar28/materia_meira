@@ -1,0 +1,38 @@
+== LAYA main 18:55:22
+[LAYA R1] 9600 linhas em 28s; acc=0.922
+[LAYA R2] 600 linhas em 2s; acc=0.913
+[LAYA R3] 600 linhas em 3s; acc=0.915
+== painel 18:56:24
+pula HuggingFaceTB/SmolLM2-360M-Instruct
+pula HuggingFaceTB/SmolLM2-1.7B-Instruct
+== allenai/OLMo-2-0425-1B-Instruct (none) 18:56:25
+[panel allenai/OLMo-2-0425-1B-Instruct R1] 700 linhas em 6s -> panel_allenai__OLMo-2-0425-1B-Instruct.parquet; acc=0.774 massa=0.996
+== tiiuae/Falcon3-1B-Instruct (none) 18:57:31
+[panel tiiuae/Falcon3-1B-Instruct R1] 700 linhas em 6s -> panel_tiiuae__Falcon3-1B-Instruct.parquet; acc=0.810 massa=0.883
+== ibm-granite/granite-3.3-2b-instruct (none) 18:58:37
+[panel ibm-granite/granite-3.3-2b-instruct R1] 700 linhas em 13s -> panel_ibm-granite__granite-3.3-2b-instruct.parquet; acc=0.850 massa=0.999
+== tiiuae/Falcon3-3B-Instruct (none) 19:00:18
+[panel tiiuae/Falcon3-3B-Instruct R1] 700 linhas em 10s -> panel_tiiuae__Falcon3-3B-Instruct.parquet; acc=0.827 massa=0.990
+== microsoft/Phi-3.5-mini-instruct (none) 19:02:11
+[panel microsoft/Phi-3.5-mini-instruct R1] 700 linhas em 14s -> panel_microsoft__Phi-3.5-mini-instruct.parquet; acc=0.807 massa=1.000
+== microsoft/Phi-4-mini-instruct (none) 19:04:28
+[panel microsoft/Phi-4-mini-instruct R1] 700 linhas em 11s -> panel_microsoft__Phi-4-mini-instruct.parquet; acc=0.850 massa=1.000
+== mistralai/Mistral-7B-Instruct-v0.3 (8bit) 19:06:49
+[panel mistralai/Mistral-7B-Instruct-v0.3 R1] 700 linhas em 43s -> panel_mistralai__Mistral-7B-Instruct-v0.3.parquet; acc=0.846 massa=0.999
+== allenai/OLMo-2-1124-7B-Instruct (8bit) 19:11:58
+[panel allenai/OLMo-2-1124-7B-Instruct R1] 700 linhas em 25s -> panel_allenai__OLMo-2-1124-7B-Instruct.parquet; acc=0.890 massa=1.000
+== tiiuae/Falcon3-7B-Instruct (8bit) 19:16:44
+[panel tiiuae/Falcon3-7B-Instruct R1] 700 linhas em 28s -> panel_tiiuae__Falcon3-7B-Instruct.parquet; acc=0.864 massa=0.998
+== ibm-granite/granite-3.3-8b-instruct (8bit) 19:20:55
+[panel ibm-granite/granite-3.3-8b-instruct R1] 700 linhas em 48s -> panel_ibm-granite__granite-3.3-8b-instruct.parquet; acc=0.881 massa=0.992
+== não-LLM 19:25:39
+[panel] tfidf_lr_10: acc=0.599
+[panel] tfidf_lr_50: acc=0.727
+[panel] tfidf_lr_200: acc=0.821
+[panel] tfidf_lr_1000: acc=0.869
+[panel] nb_50: acc=0.750
+[panel] minilm_lr_50: acc=0.847
+[panel] facebook/bart-large-mnli: acc=0.681
+[panel] MoritzLaurer/deberta-v3-base-zeroshot-v2.0: acc=0.873
+FIM
+== FIM 19:27:47

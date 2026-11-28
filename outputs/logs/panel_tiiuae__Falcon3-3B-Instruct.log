@@ -1,0 +1,21 @@
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  4.92it/s]Fetching 8 files:  50%|█████     | 4/8 [00:00<00:00, 14.85it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00, 14.90it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:19<00:00, 14.90it/s]Fetching 8 files:  88%|████████▊ | 7/8 [01:02<00:14, 14.80s/it]Fetching 8 files: 100%|██████████| 8/8 [01:31<00:00, 18.37s/it]Fetching 8 files: 100%|██████████| 8/8 [01:31<00:00, 11.43s/it]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   0%|          | 1/201 [00:00<00:22,  9.08it/s]Loading weights:   1%|          | 2/201 [00:00<00:33,  5.88it/s]Loading weights:  14%|█▍        | 28/201 [00:00<00:01, 89.78it/s]Loading weights:  25%|██▌       | 51/201 [00:00<00:01, 124.88it/s]Loading weights:  43%|████▎     | 86/201 [00:00<00:00, 160.43it/s]Loading weights:  63%|██████▎   | 127/201 [00:00<00:00, 218.47it/s]Loading weights:  75%|███████▌  | 151/201 [00:00<00:00, 223.59it/s]Loading weights:  88%|████████▊ | 176/201 [00:01<00:00, 221.06it/s]Loading weights: 100%|██████████| 201/201 [00:01<00:00, 184.66it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+letter ids: {'A': [2056, 2356], 'B': [2057, 2380], 'C': [2058, 2350], 'D': [2059, 2407]}
+exemplo de prompt:
+<|user|>
+Classify the topic of this news article.
+
+Text: Gurkhas win citizenship fight The Gurkhas who have served in the British Army have won an historic fight to be allowed to apply for British citizenship. The decision comes after a lengthy fight by the Nepalese soldiers for the right to
+
+Options:
+A. World
+B. Sports
+C. Business
+D. Sci/Tech
+
+Answer with the letter of the correct option only.
+<|assistant|>
+
+[panel tiiuae/Falcon3-3B-Instruct R1] 700 linhas em 10s -> panel_tiiuae__Falcon3-3B-Instruct.parquet; acc=0.827 massa=0.990

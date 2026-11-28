@@ -1,0 +1,163 @@
+Collecting gptqmodel>=5
+  Downloading gptqmodel-7.12.2.tar.gz (3.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 4.5 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: accelerate>=1.15.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (1.16.0)
+Collecting torch>=2.15.0 (from gptqmodel>=5)
+  Downloading torch-2.15.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (36 kB)
+Requirement already satisfied: safetensors>=0.8.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (0.8.0)
+Requirement already satisfied: filelock>=4.2.4 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (4.2.4)
+Requirement already satisfied: transformers>=5.23 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (5.24.1)
+Requirement already satisfied: threadpoolctl>=3.8.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (3.8.0)
+Requirement already satisfied: packaging>=26.3 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (26.3)
+Collecting device-smi>=0.5.7 (from gptqmodel>=5)
+  Downloading device_smi-0.5.7.tar.gz (26 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting protobuf>=7.36.2 (from gptqmodel>=5)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Requirement already satisfied: pillow>=13.0.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (13.0.0)
+Collecting requests>=2.34.2 (from gptqmodel>=5)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting pypcre>=0.6.6 (from gptqmodel>=5)
+  Downloading pypcre-0.6.6.tar.gz (239 kB)
+  Installing build dependencies: started
+  Installing build dependencies: still running...
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting tokenicer>=0.0.14 (from gptqmodel>=5)
+  Downloading tokenicer-0.0.21.tar.gz (23 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting logbar>=0.4.16 (from gptqmodel>=5)
+  Downloading logbar-0.4.16.tar.gz (127 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: jinja2>=3.1.6 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (3.1.6)
+Collecting ninja>=1.13.2 (from gptqmodel>=5)
+  Using cached ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Requirement already satisfied: datasets>=5.1.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (5.2.0)
+Collecting torchao>=0.18.0 (from gptqmodel>=5)
+  Downloading torchao-0.18.0-cp310-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (21 kB)
+Collecting defuser>=0.0.31 (from gptqmodel>=5)
+  Downloading defuser-0.0.33.tar.gz (70 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: xxhash>=4.0.2 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from gptqmodel>=5) (4.1.0)
+Requirement already satisfied: numpy>=1.17 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from accelerate>=1.15.0->gptqmodel>=5) (2.5.5)
+Requirement already satisfied: psutil in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from accelerate>=1.15.0->gptqmodel>=5) (7.2.2)
+Requirement already satisfied: pyyaml in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from accelerate>=1.15.0->gptqmodel>=5) (6.0.4)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from accelerate>=1.15.0->gptqmodel>=5) (2.5.0)
+Requirement already satisfied: pyarrow>=24.0.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from datasets>=5.1.0->gptqmodel>=5) (26.0.1)
+Requirement already satisfied: dill<0.4.2,>=0.3.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from datasets>=5.1.0->gptqmodel>=5) (0.4.1)
+Requirement already satisfied: pandas in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from datasets>=5.1.0->gptqmodel>=5) (3.1.1)
+Requirement already satisfied: tqdm>=4.66.3 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from datasets>=5.1.0->gptqmodel>=5) (4.70.1)
+Requirement already satisfied: multiprocess<0.70.20 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from datasets>=5.1.0->gptqmodel>=5) (0.70.19)
+Requirement already satisfied: fsspec<=2026.9.0,>=2023.1.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from datasets>=5.1.0->gptqmodel>=5) (2026.9.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (8.5.1)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (1.8.0)
+Requirement already satisfied: httpx2<3,>=2.0.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (2.16.2)
+Requirement already satisfied: typing-extensions>=4.1.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (4.16.0)
+Requirement already satisfied: anyio>=4.10 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (4.16.0)
+Requirement already satisfied: httpcore2==2.16.2 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (2.16.2)
+Requirement already satisfied: idna>=3.18 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (3.20)
+Requirement already satisfied: truststore>=0.10 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (0.10.5)
+Requirement already satisfied: h11>=0.16 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from httpcore2==2.16.2->httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.15.0->gptqmodel>=5) (0.16.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from jinja2>=3.1.6->gptqmodel>=5) (3.0.3)
+Collecting charset_normalizer<4,>=2 (from requests>=2.34.2->gptqmodel>=5)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.34.2->gptqmodel>=5)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests>=2.34.2->gptqmodel>=5)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting sentencepiece>=0.2.1 (from tokenicer>=0.0.14->gptqmodel>=5)
+  Downloading sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (34 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from torch>=2.15.0->gptqmodel>=5) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from torch>=2.15.0->gptqmodel>=5) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from torch>=2.15.0->gptqmodel>=5) (3.7)
+Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch>=2.15.0->gptqmodel>=5)
+  Downloading cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting nvidia-cudnn-cu13==9.26.0.51 (from torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparselt-cu13==0.8.1 (from torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting nvidia-nccl-cu13==2.30.7 (from torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvshmem-cu13==3.7.2 (from torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+Collecting triton~=3.9.0 (from torch>=2.15.0->gptqmodel>=5)
+  Downloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+Collecting nvidia-cublas==13.4.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusolver==12.2.0.11.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.7.2->torch>=2.15.0->gptqmodel>=5)
+  Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Requirement already satisfied: cuda-pathfinder>=1.4.2 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from cuda-bindings<14,>=13.0.3->torch>=2.15.0->gptqmodel>=5) (1.6.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2.15.0->gptqmodel>=5) (1.3.0)
+Requirement already satisfied: regex>=2025.10.22 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from transformers>=5.23->gptqmodel>=5) (2026.11.25)
+Requirement already satisfied: tokenizers<0.24.0,>=0.23.1 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from transformers>=5.23->gptqmodel>=5) (0.23.3)
+Requirement already satisfied: typer in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from transformers>=5.23->gptqmodel>=5) (0.29.3)
+Requirement already satisfied: python-dateutil>=2.9.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from pandas->datasets>=5.1.0->gptqmodel>=5) (4.0.0)
+Requirement already satisfied: tzdata in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from python-dateutil>=2.9.0->pandas->datasets>=5.1.0->gptqmodel>=5) (2026.6)
+Requirement already satisfied: pydantic>=2.5.3 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from typer->transformers>=5.23->gptqmodel>=5) (2.14.4)
+Requirement already satisfied: shellingham>=1.3.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from typer->transformers>=5.23->gptqmodel>=5) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from typer->transformers>=5.23->gptqmodel>=5) (15.0.0)
+Requirement already satisfied: annotated-doc>=0.0.2 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from typer->transformers>=5.23->gptqmodel>=5) (0.0.7)
+Requirement already satisfied: annotated-types>=0.6.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from pydantic>=2.5.3->typer->transformers>=5.23->gptqmodel>=5) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from pydantic>=2.5.3->typer->transformers>=5.23->gptqmodel>=5) (2.50.5)
+Requirement already satisfied: typing-inspection>=0.4.4 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from pydantic>=2.5.3->typer->transformers>=5.23->gptqmodel>=5) (0.4.5)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from rich>=13.8.0->typer->transformers>=5.23->gptqmodel>=5) (4.3.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from rich>=13.8.0->typer->transformers>=5.23->gptqmodel>=5) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in /scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers>=5.23->gptqmodel>=5) (0.1.2)
+Using cached ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 1.4 MB/s  0:00:01
+Downloading torch-2.15.0-cp312-cp312-manylinux_2_28_x86_64.whl (539.2 MB)

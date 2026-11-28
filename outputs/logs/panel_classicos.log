@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[panel] tfidf_lr_10: acc=0.599
+[panel] tfidf_lr_50: acc=0.727
+[panel] tfidf_lr_200: acc=0.821
+[panel] tfidf_lr_1000: acc=0.869
+[panel] nb_50: acc=0.750
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6482.70it/s]
+[panel] minilm_lr_50: acc=0.847
+Loading weights:   0%|          | 0/515 [00:00<?, ?it/s]Loading weights: 100%|██████████| 515/515 [00:00<00:00, 24406.43it/s]
+[panel] facebook/bart-large-mnli: acc=0.681
+  50s
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 7345.67it/s]
+[panel] MoritzLaurer/deberta-v3-base-zeroshot-v2.0: acc=0.873
+  24s

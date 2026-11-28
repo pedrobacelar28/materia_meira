@@ -1,0 +1,21 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.16it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:01,  3.79it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00,  6.43it/s]Fetching 6 files: 100%|██████████| 6/6 [00:49<00:00, 12.48s/it]Fetching 6 files: 100%|██████████| 6/6 [00:49<00:00,  8.25s/it]
+Loading weights:   0%|          | 0/165 [00:00<?, ?it/s]Loading weights:   1%|          | 2/165 [00:00<00:10, 15.00it/s]Loading weights:  28%|██▊       | 46/165 [00:00<00:00, 200.81it/s]Loading weights:  65%|██████▍   | 107/165 [00:00<00:00, 337.02it/s]Loading weights:  97%|█████████▋| 160/165 [00:00<00:00, 402.04it/s]Loading weights: 100%|██████████| 165/165 [00:00<00:00, 340.56it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+letter ids: {'A': [2056, 2356], 'B': [2057, 2380], 'C': [2058, 2350], 'D': [2059, 2407]}
+exemplo de prompt:
+<|user|>
+Classify the topic of this news article.
+
+Text: Gurkhas win citizenship fight The Gurkhas who have served in the British Army have won an historic fight to be allowed to apply for British citizenship. The decision comes after a lengthy fight by the Nepalese soldiers for the right to
+
+Options:
+A. World
+B. Sports
+C. Business
+D. Sci/Tech
+
+Answer with the letter of the correct option only.
+<|assistant|>
+
+[panel tiiuae/Falcon3-1B-Instruct R1] 700 linhas em 6s -> panel_tiiuae__Falcon3-1B-Instruct.parquet; acc=0.810 massa=0.883

@@ -1,0 +1,22 @@
+| respondent                                 |   acc_pilot |   acc_main | type   | no_rasch   |   theta |   infit |   outfit |
+|:-------------------------------------------|------------:|-----------:|:-------|:-----------|--------:|--------:|---------:|
+| SmolLM2-360M-Instruct                      |       0.190 |      0.223 | llm    | True       | nan     | nan     |  nan     |
+| tfidf_lr_10                                |       0.610 |      0.597 | tfidf  | False      |   0.510 |   1.434 |    1.649 |
+| facebook/bart-large-mnli                   |       0.730 |      0.673 | nli    | False      |   1.052 |   1.163 |    1.053 |
+| tfidf_lr_50                                |       0.760 |      0.722 | tfidf  | False      |   1.428 |   1.243 |    1.017 |
+| SmolLM2-1.7B-Instruct                      |       0.770 |      0.727 | llm    | False      |   1.468 |   0.885 |    0.585 |
+| nb_50                                      |       0.800 |      0.742 | nb     | False      |   1.594 |   1.034 |    0.798 |
+| OLMo-2-0425-1B-Instruct                    |       0.760 |      0.777 | llm    | False      |   1.905 |   1.168 |    0.942 |
+| Phi-3.5-mini-instruct                      |       0.840 |      0.802 | llm    | False      |   2.147 |   0.748 |    0.422 |
+| Falcon3-1B-Instruct                        |       0.830 |      0.807 | llm    | False      |   2.198 |   0.701 |    0.374 |
+| tfidf_lr_200                               |       0.860 |      0.815 | tfidf  | False      |   2.286 |   1.099 |    0.759 |
+| Falcon3-3B-Instruct                        |       0.860 |      0.822 | llm    | False      |   2.357 |   0.709 |    0.383 |
+| Mistral-7B-Instruct-v0.3                   |       0.850 |      0.845 | llm    | False      |   2.625 |   0.675 |    0.326 |
+| minilm_lr_50                               |       0.840 |      0.848 | emb    | False      |   2.666 |   1.058 |    0.760 |
+| Phi-4-mini-instruct                        |       0.850 |      0.850 | llm    | False      |   2.686 |   0.726 |    0.370 |
+| granite-3.3-2b-instruct                    |       0.810 |      0.857 | llm    | False      |   2.770 |   1.086 |    0.928 |
+| Falcon3-7B-Instruct                        |       0.890 |      0.860 | llm    | False      |   2.813 |   0.687 |    0.295 |
+| tfidf_lr_1000                              |       0.910 |      0.862 | tfidf  | False      |   2.835 |   0.895 |    0.452 |
+| MoritzLaurer/deberta-v3-base-zeroshot-v2.0 |       0.860 |      0.875 | nli    | False      |   3.018 |   0.674 |    0.393 |
+| granite-3.3-8b-instruct                    |       0.850 |      0.887 | llm    | False      |   3.190 |   0.669 |    0.254 |
+| OLMo-2-1124-7B-Instruct                    |       0.880 |      0.892 | llm    | False      |   3.268 |   0.774 |    0.447 |

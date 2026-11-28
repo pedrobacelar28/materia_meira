@@ -1,0 +1,6 @@
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 504.72it/s]
+/scratch/pedrobacelar/miniconda3/envs/tpconf/lib/python3.12/site-packages/laya/agent.py:546: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return super().__call__(*args, **kwargs)
+[LAYA R1] 9600 linhas em 28s; acc=0.922
+[LAYA R2] 600 linhas em 2s; acc=0.913
+[LAYA R3] 600 linhas em 3s; acc=0.915
