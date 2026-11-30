@@ -12,7 +12,7 @@ O pipeline do plano está completo: dados, coletas, painel, Rasch, RQ1–RQ3, fi
 
 | # | Item | Quem | Observação |
 |---|---|---|---|
-| 1 | **Classificar os 40 casos divergentes** (20 por sistema) em C1–C4 | Autores (o plano exige leitura humana) | Arquivo: `outputs/results/casos_divergentes.csv`, coluna `categoria (C1-C4)`. A seção 6 traz uma **sugestão minha** para agilizar; confirmem ou corrijam. |
+| 1 | ~~Classificar os 40 casos divergentes em C1–C4~~ | Feito por FS em 30/11/2026 | Resultado na seção 6; arquivo `outputs/results/casos_divergentes.csv`. |
 | 2 | **Texto final no formato que a disciplina pede** (artigo, PDF ou LaTeX) e, se houver, **apresentação** | Autores, com minha ajuda se quiserem | O plano só previa `RELATORIO.md`. Introdução, trabalhos relacionados e discussão ainda não existem como prosa de artigo; as referências estão na lista do `PLANO_TP.md`. |
 | 3 | Ler e revisar `RELATORIO.md` e este arquivo | Autores | Conferir se a leitura dos resultados bate com a de vocês, principalmente H2 e H3a (seção 4). |
 | 4 | Versionar o trabalho (`git commit`) | Autores decidem | Nada foi commitado. `.pip_torch.log` é lixo da tentativa do AWQ e pode ser apagado. O `README.md` está vazio. |
@@ -193,7 +193,7 @@ No LLM, o conjunto de rótulos L2 dá acurácia maior que L1 em todos os templat
 
 2. **No LLM, a referência externa supera a confiança do próprio modelo.** Sobre os mesmos itens, `p̂ᴹᴹ`, que só usa a dificuldade do item e uma habilidade global, prevê os acertos do Qwen muito melhor que a confiança do 1º token: Brier 0,060 × 0,150 e AUROC 0,965 × 0,806. A confiança do LLM, saturada em 1, não acrescenta informação. No Laya, a confiança é tão boa quanto a referência e complementar a ela, então vale combinar os dois sinais.
 
-3. **Os erros do LLM caem em itens que o painel também acha difíceis.** O AUROC de 0,965 de `p̂ᴹᴹ` mostra que os erros do Qwen se concentram em itens de β alto. Nos casos divergentes, esses são em boa parte itens na fronteira *Business* × *Sci/Tech* ou com gabarito duvidoso (seção 6). O problema do LLM não é errar esses itens, é **errá-los com `c` ≈ 1**.
+3. **Os erros do LLM caem em itens que o painel também acha difíceis.** O AUROC de 0,965 de `p̂ᴹᴹ` mostra que os erros do Qwen se concentram em itens de β alto. Na classificação manual dos casos divergentes (seção 6), a causa está no item (ambíguo ou com gabarito provavelmente errado) em 18 dos 20 casos do LLM, muitos na fronteira *Business* × *Sci/Tech*, e só um aponta limite da referência. O problema do LLM não é errar esses itens, é **errá-los com `c` ≈ 1**.
 
 4. **A forma de perguntar importa muito mais para o LLM, e o que importa são os rótulos.** Numa única condição, a confiabilidade do escore do item é 0,66 no LLM contra 0,91 no Laya. Quase toda a diferença vem de como os itens reagem à troca do **conjunto de rótulos**; o template quase não pesa (1%) e a ordem pesa pouco (3%). Para medir o LLM com G ≥ 0,80, **variar rótulos rende mais que variar templates**: com 1 conjunto de rótulos, nenhum número de templates chega lá; com 2 conjuntos, bastam 3 templates.
 
@@ -205,51 +205,63 @@ No LLM, o conjunto de rótulos L2 dá acurácia maior que L1 em todos os templat
 
 ---
 
-## 6. Casos divergentes: sugestão de classificação (para os autores confirmarem)
+## 6. Casos divergentes: classificação manual
 
 Categorias do plano: **C1** confiança inadequada do sistema · **C2** limite da referência (item difícil para o painel e não para o sistema, ou vice-versa) · **C3** item ambíguo ou mal formado · **C4** gabarito provavelmente errado.
 
-Esta é uma **leitura minha, não a dos autores**; a coluna do CSV continua em branco. 11 itens aparecem nas duas listas.
+**Como foi feito.** Flávio Soriano (FS) classificou os 40 casos (20 por sistema; 11 itens aparecem nas duas listas) em 30/11/2026, numa página que mostrava um caso por vez com texto, gabarito, escolha, `c`, `p̂ᴹᴹ` e β. Regras:
 
-**Padrão geral.**
-- No LLM, 19 dos 20 são **erros com `c` ≥ 0,999** e β alto (3,0–5,8). Pela definição, todos são C1 (confiança inadequada), mas o *motivo* do erro quase sempre é C3/C4: 11 dos 19 erros são confusões *Business* ↔ *Sci/Tech* (lucro da Intel, da Apple, da UMC; CEO da Broadcom; compra da AT&T Wireless).
-- No Laya, a divergência vai **nos dois sentidos**: itens difíceis com `c` alto (mesmos C3/C4 do LLM) e itens fáceis para o painel em que o Laya erra ou acerta com `c` baixo (C1/C2).
+- cada caso tem uma categoria **principal** (a causa da divergência) e, se preciso, uma **secundária**;
+- um item que aparece nas duas listas tem a mesma principal nas duas quando a causa está no item (C3/C4);
+- todo erro do LLM com `c` ≈ 1 leva **C1**, como principal ou secundária.
 
-| item | texto (início) | gabarito | Laya (escolha, `c`) | LLM (escolha, `c`) | β | Sugestão |
-|---|---|---|---|---|---|---|
-| 2828 | IBM Claims Its BlueGene Supercomputer… | Business | Sci/Tech 0,88 ✗ | Sci/Tech 1,00 ✗ | 5,82 | **C4** (é tecnologia) |
-| 2333 | Rumours surround Google browser | Business | Sci/Tech 0,88 ✗ | Sci/Tech 1,00 ✗ | 4,88 | **C4** |
-| 5127 | Another homicide in Holland (Theo van Gogh) | Sci/Tech | World 0,98 ✗ | World 1,00 ✗ | 4,33 | **C4** |
-| 3708 | Thailand… Wildlife Crime | Sci/Tech | Sci/Tech 0,82 ✓ | World 1,00 ✗ | 4,88 | **C3** (Laya C2) |
-| 5685 | Safety Group Closely Echoes Rail Industry | World | Business 0,76 ✗ | Business 1,00 ✗ | 4,88 | **C3/C4** |
-| 1831 | Shareholders Approve Aether Changeover | Sci/Tech | Sci/Tech 0,93 ✓ | Business 1,00 ✗ | 3,59 | **C3** |
-| 5884 | Argentina gets China investment | World | Business 0,92 ✗ | Business 1,00 ✗ | 3,59 | **C3** |
-| 3702 | Intel Posts Higher Profit, Sales | Sci/Tech | Business 0,97 ✗ | Business 1,00 ✗ | 3,31 | **C3** (Business defensável) |
-| 1513 | California group sues Albertson's over privacy | Sci/Tech | Sci/Tech 0,79 ✓ | Business 1,00 ✗ | 3,92 | **C3** |
-| 4441 | Approval Expected for Big Cellphone Deal | Sci/Tech | Business 0,69 ✗ | Business 1,00 ✗ | 4,33 | **C3** |
-| 3757 | IPod Helps Lift Apple's… Profit | Sci/Tech | Sci/Tech 0,98 ✓ | Business 1,00 ✗ | 3,04 | **C3** (texto com resto de HTML) |
-| 5672 | Panama Assures Rumsfeld on Canal Security | World | Sci/Tech 0,51 ✗ | — | −2,31 | **C1** (Laya erra item fácil) |
-| 4337 | China's economy still sizzling, GDP up 9.1 | Business | World 0,62 ✗ | — | −2,31 | **C1** |
-| 2243 | Lab test puts Hamilton's gold at risk | Sports | Sports 0,63 ✓ | — | −2,31 | **C1** (subconfiança) |
-| 689 | Vote 2004 — a guide to the primary | World | Business 0,37 ✗ | — | 1,87 | **C2** (`c` baixa é adequada; o painel acha fácil) |
-| 2873 | August chip sales up | Business | Sci/Tech 0,51 ✗ | — | 1,36 | **C3** |
-| 2036 | Pitchers finally getting job done? | Sports | Sci/Tech 0,56 ✗ | — | 0,76 | **C2** (texto sem pistas além de "pitchers") |
-| 5024 | FleetCenter to be reunion arena | Sports | Business 0,40 ✗ | — | 2,33 | **C2/C3** |
-| 4169 | Bookies take bets on new Band Aid | World | World 0,87 ✓ | — | 3,92 | **C3** |
-| 5293 | Flat-screen TV | Sci/Tech | Sci/Tech 0,51 ✓ | — | 1,62 | **C3** |
-| 3422 | Woman's death probed (cirurgia) | Business | — | World 1,00 ✗ | 4,88 | **C4** |
-| 4641 | Chip Giant UMC Reports Higher Profits | Sci/Tech | — | Business 1,00 ✗ | 3,92 | **C3** |
-| 6512 | Say neighbors' weapons leave them vulnerable (Irã) | World | — | Sci/Tech 1,00 ✗ | 3,59 | **C3** |
-| 6794 | HAYLEY MICK: … journalist based in Vancouver | World | — | World 0,99 ✓ | 3,59 | **C3** (não é notícia) |
-| 53 | Vodafone hires Citi for Cesky bid | Sci/Tech | — | Business 1,00 ✗ | 3,31 | **C3** |
-| 1226 | Pornsters face life in China smut crackdown | Sci/Tech | — | World 1,00 ✗ | 3,04 | **C3** |
-| 4584 | Broadcom taps ex-Philips executive as CEO | Sci/Tech | — | Business 1,00 ✗ | 3,04 | **C3** |
-| 3797 | Transport strike hits Netherlands | Business | — | World 1,00 ✗ | 3,04 | **C3** |
-| 441 | Record biz hammers 'ostrich' downloaders | Sci/Tech | — | Business 1,00 ✗ | 3,04 | **C3** |
+Depois da primeira passada, foram feitos dois ajustes de coerência com as regras acima: o item 1513 passou de C4 para C3 na lista do Laya, e os erros do LLM 3422, 5127 e 1226 ganharam C1 como secundária. Arquivos: `outputs/results/casos_divergentes.csv` (colunas `categoria_principal`, `categoria_secundaria`, `nota`) e `outputs/results/casos_divergentes_FS.csv`.
 
-Na coluna "Sugestão", a categoria vale para o item. Para o LLM, todo erro com `c` ≈ 1 é **também C1**.
+| | Laya | LLM |
+|---|---|---|
+| Principal C1 | 4 | 1 |
+| Principal C2 | 0 | 1 |
+| Principal C3 | 11 | 12 |
+| Principal C4 | 5 | 6 |
+| C1 como principal ou secundária | 7 | **19** |
+| C2 como principal ou secundária | 3 | 1 |
 
-**Leitura provisória.** A maioria das divergências fortes vem de **itens ambíguos ou mal rotulados** (C3/C4), não de falha da referência. Isso reforça a conclusão 3: β captura bem a ambiguidade do item, e o que falha no LLM é a confiança, não a referência. Os C1 do Laya são poucos e em direção mista (erros com `c` moderada e uma subconfiança).
+**Leitura.**
+- **A causa das divergências está quase sempre no item.** A principal é C3 ou C4 em 16 dos 20 casos do Laya e em 18 dos 20 do LLM. C2 é principal em um único caso (LLM 6794, um texto que não é notícia). A referência quase nunca é o problema: β captura a ambiguidade do item.
+- **No LLM, o que falha é a confiança.** Os 19 erros do LLM nos casos divergentes levam C1: o Qwen erra itens ambíguos ou mal rotulados com `c` ≈ 1. Dos 19, 11 são confusões *Business* ↔ *Sci/Tech* (lucros da Intel, da Apple e da UMC; CEO da Broadcom; compra da AT&T Wireless).
+- **No Laya, a divergência vai nos dois sentidos.** Há itens difíceis em que o Laya tem `c` alta (os mesmos C3/C4 do LLM) e 4 casos C1 em itens fáceis ou claros, em que ele erra com `c` moderada (5672, 689, 2036) ou acerta com subconfiança (2243).
+
+| item | texto (início) | gabarito | β | Laya: escolha, `c` | Laya: categoria | LLM: escolha, `c` | LLM: categoria |
+|---|---|---|---|---|---|---|---|
+| 2828 | IBM Claims Its BlueGene Supercomputer Is the… | Business | 5,82 | Sci/Tech 0,88 ✗ | **C4** | Sci/Tech 1,00 ✗ | **C4** + C1 |
+| 2333 | Rumours surround Google browser The search giant… | Business | 4,88 | Sci/Tech 0,88 ✗ | **C4** | Sci/Tech 1,00 ✗ | **C4** + C1 |
+| 3708 | Thailand Shows No Easy War Against Wildlife… | Sci/Tech | 4,88 | Sci/Tech 0,82 ✓ | **C4** + C1 | World 1,00 ✗ | **C4** + C1 |
+| 5685 | Safety Group Closely Echoes Rail Industry Documents… | World | 4,88 | Business 0,76 ✗ | **C3** | Business 1,00 ✗ | **C3** + C1 |
+| 3422 | Woman's death probed Public health officials are… | Business | 4,88 | — | — | World 1,00 ✗ | **C4** + C1 |
+| 5127 | Another homicide in Holland It is a… | Sci/Tech | 4,33 | World 0,98 ✗ | **C4** | World 1,00 ✗ | **C4** + C1 |
+| 4441 | Approval Expected for Big Cellphone Deal Federal… | Sci/Tech | 4,33 | Business 0,69 ✗ | **C3** | Business 1,00 ✗ | **C3** + C1 |
+| 4169 | Bookies take bets on new Band Aid… | World | 3,92 | World 0,87 ✓ | **C4** + C1 | — | — |
+| 1513 | California group sues Albertson's over privacy concerns… | Sci/Tech | 3,92 | Sci/Tech 0,79 ✓ | **C3** | Business 1,00 ✗ | **C3** + C1 |
+| 4641 | Chip Giant UMC Reports Higher Profits (AP)… | Sci/Tech | 3,92 | — | — | Business 1,00 ✗ | **C3** + C1 |
+| 1831 | Shareholders Approve Aether Changeover Shareholders approved Aether… | Sci/Tech | 3,59 | Sci/Tech 0,93 ✓ | **C3** + C1 | Business 1,00 ✗ | **C3** + C1 |
+| 5884 | Argentina gets China investment China is to… | World | 3,59 | Business 0,91 ✗ | **C3** | Business 1,00 ✗ | **C3** + C1 |
+| 6512 | SAY NEIGHBORS ' WEAPONS LEAVE THEM VULNERABLE… | World | 3,59 | — | — | Sci/Tech 1,00 ✗ | **C1** |
+| 6794 | HAYLEY MICK: Hayley Mick is a journalist… | World | 3,59 | — | — | World 0,99 ✓ | **C2** |
+| 3702 | Intel Posts Higher Profit, Sales Computer-chip maker… | Sci/Tech | 3,31 | Business 0,97 ✗ | **C3** | Business 1,00 ✗ | **C3** + C1 |
+| 53 | Vodafone hires Citi for Cesky bid (TheDeal.com)… | Sci/Tech | 3,31 | — | — | Business 1,00 ✗ | **C3** + C1 |
+| 3757 | IPod Helps Lift Apple's Fourth-Quarter Profit The… | Sci/Tech | 3,04 | Sci/Tech 0,98 ✓ | **C3** + C2 | Business 1,00 ✗ | **C3** + C1 |
+| 1226 | Pornsters face life in China smut crackdown… | Sci/Tech | 3,04 | — | — | World 1,00 ✗ | **C4** + C1 |
+| 4584 | Broadcom taps ex-Philips executive as CEO Scott… | Sci/Tech | 3,04 | — | — | Business 1,00 ✗ | **C3** + C1 |
+| 3797 | Transport strike hits Netherlands Public transport grinds… | Business | 3,04 | — | — | World 1,00 ✗ | **C3** + C1 |
+| 441 | Record biz hammers 'ostrich ' downloaders The… | Sci/Tech | 3,04 | — | — | Business 1,00 ✗ | **C3** + C1 |
+| 5024 | FleetCenter to be reunion arena It has… | Sports | 2,33 | Business 0,40 ✗ | **C3** + C2 | — | — |
+| 689 | Vote 2004 - a guide to the… | World | 1,87 | Business 0,37 ✗ | **C1** + C2 | — | — |
+| 5293 | Flat-screen TV But the booming demand isn… | Sci/Tech | 1,62 | Sci/Tech 0,51 ✓ | **C3** | — | — |
+| 2873 | August chip sales up Global semiconductor sales… | Business | 1,36 | Sci/Tech 0,51 ✗ | **C3** | — | — |
+| 2036 | Pitchers finally getting job done? At least… | Sports | 0,76 | Sci/Tech 0,56 ✗ | **C1** | — | — |
+| 5672 | Panama Assures Rumsfeld on Canal Security PANAMA… | World | −2,31 | Sci/Tech 0,51 ✗ | **C1** | — | — |
+| 4337 | China 's economy still sizzling, with GDP… | Business | −2,31 | World 0,62 ✗ | **C3** | — | — |
+| 2243 | Lab test puts Hamilton 's gold at… | Sports | −2,31 | Sports 0,63 ✓ | **C1** | — | — |
 
 ---
 
@@ -278,6 +290,7 @@ Na coluna "Sugestão", a categoria vale para o item. Para o LLM, todo erro com `
 | X7 | IC do ECE desenhado como segmento na Fig. 5 | Não |
 | X8 | D-study estendido para 2–4 conjuntos de rótulos | Acrescenta um resultado; não muda os demais |
 | X9 | IC da taxa de inversão pela reamostragem das 16 condições; β fixo nas réplicas | Não |
+| X10 | Casos divergentes com categoria principal e secundária | Não muda números |
 
 ---
 
@@ -288,6 +301,6 @@ Na coluna "Sugestão", a categoria vale para o item. Para o LLM, todo erro com `
 | Relatório técnico com figuras | `RELATORIO.md` |
 | Todos os números | `outputs/results/results.json` e `outputs/results/*.md` / `*.csv` |
 | Figuras (PNG e PDF) | `outputs/figures/fig1_componentes`, `fig2_dstudy`, `fig3_c_vs_pmm`, `fig4_confiabilidade`, `fig5_por_condicao` |
-| Casos divergentes (para classificar) | `outputs/results/casos_divergentes.csv` |
+| Casos divergentes classificados | `outputs/results/casos_divergentes.csv` (e `casos_divergentes_FS.csv`) |
 | Respostas brutas | `outputs/responses/`, `outputs/panel/` |
 | Código | `src/` (análise em `src/analysis.py`); testes em `tests/` |

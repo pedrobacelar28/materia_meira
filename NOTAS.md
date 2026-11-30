@@ -37,6 +37,7 @@ Painel: checagem de itens que todos acertam/erram feita após a rodada do painel
 - **X7 — Figura 5.** No ECE o IC percentil às vezes não contém a estimativa pontual (viés positivo do ECE no bootstrap); o gráfico passou a desenhar o IC como segmento. Anotado no relatório.
 - **X8 — D-study estendido.** O plano pedia só templates (1 conjunto de rótulos); como o gargalo do LLM é i × rótulos, o relatório também traz G com 2–4 conjuntos de rótulos (conta feita sobre os mesmos componentes; não é nova coleta).
 - **X9 — Taxa de inversão.** O IC da taxa vem de reamostrar as 16 condições (a taxa já agrega as 1.000 reamostragens de itens). Na RQ1/RQ2, θ é reestimado em cada réplica com itens de calibração reamostrados; β fica fixo (a incerteza de β é avaliada pelo leave-one-model-out).
+- **X10 — Classificação dos casos divergentes.** O plano previa uma categoria C1–C4 por caso, dada pelos autores. Na execução (30/11), cada caso recebeu uma categoria principal e uma secundária opcional. Dois ajustes de coerência foram feitos depois da passada (item 1513 e C1 nos erros do LLM 3422, 5127 e 1226). `analysis.py` agora reaproveita essa classificação ao regenerar `casos_divergentes.csv`.
 
 ## Coleta principal e análise (26/11, 18:40–19:35)
 

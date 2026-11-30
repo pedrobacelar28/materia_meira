@@ -101,7 +101,7 @@ JML com L2 (prior N(0, 3²)) via L-BFGS com gradiente analítico, β centrado; �
 - [x] 8. Rasch (código + teste em simulação)
 - [x] 9. Análises (`analysis.py`)
 - [x] 10. Figuras, tabelas, `RELATORIO.md`
-- [ ] Autores classificam os casos divergentes
+- [x] Autores classificam os casos divergentes (30/11; principal + secundária, X10)
 
 ---
 

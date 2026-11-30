@@ -68,7 +68,7 @@ Como `p̂ᴹᴹ` depende só de β dentro de um sistema, o Spearman diz que os d
 
 **Tercis de divergência** \|`c` − `p̂ᴹᴹ`\|. No tercil de maior divergência, o Laya acerta 76%, com Brier de `c` 0,157 × 0,170 de `p̂ᴹᴹ`. O LLM acerta 57%, com Brier de `c` 0,423 × 0,150 de `p̂ᴹᴹ`. É nesse tercil que a confiança do LLM falha.
 
-**Casos divergentes.** `outputs/results/casos_divergentes.csv` traz os 20 itens de maior divergência por sistema, com a coluna de categoria C1–C4 em branco para os autores. Uma leitura cautelosa: o AUROC de 0,965 de `p̂ᴹᴹ` no LLM indica que os erros do Qwen se concentram em itens que o painel também erra. Isso é compatível com itens ambíguos ou com gabarito duvidoso (C3/C4), e é o que a classificação manual deve confirmar.
+**Casos divergentes.** `outputs/results/casos_divergentes.csv` traz os 20 itens de maior divergência por sistema, classificados manualmente em categoria principal e secundária (C1 confiança inadequada · C2 limite da referência · C3 item ambíguo · C4 gabarito provavelmente errado). A causa principal está no item (C3/C4) em 16 dos 20 casos do Laya e em 18 dos 20 do LLM; C2 é principal num único caso. Os 19 erros do LLM nessa lista levam C1: o Qwen erra itens ambíguos ou mal rotulados com `c` ≈ 1. Isso confirma a leitura do AUROC de 0,965 de `p̂ᴹᴹ`: os erros do Qwen se concentram em itens que o painel também erra, e o que falha é a confiança, não a referência. Detalhes em `RESULTADOS_E_CONCLUSOES.md`, seção 6.
 
 ![confiabilidade](outputs/figures/fig4_confiabilidade.png)
 
