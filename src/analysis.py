@@ -254,8 +254,17 @@ def divergent_cases(items, resp, store, tst):
                          "gabarito": cls[items.loc[iid, "class_idx"]], "escolha": cls[int(d.loc[iid, "chosen_class"])],
                          "acerto": int(st["y"][k]), "c": round(float(st["c"][k]), 4), "p_mm": round(float(st["pm"][k]), 4),
                          "beta": round(float(st["beta"][k]), 3), "c_menos_pmm": round(float(st["c"][k] - st["pm"][k]), 4),
-                         "categoria (C1-C4)": ""})
-    pd.DataFrame(rows).to_csv(RES / "casos_divergentes.csv", index=False)
+                         })
+    df = pd.DataFrame(rows)
+    # Classificação manual (C1–C4) feita pelos autores: reaproveitada para não ser apagada ao rodar de novo.
+    manual = RES / "casos_divergentes_FS.csv"
+    cols = ["categoria_principal (C1-C4)", "categoria_secundaria (C1-C4)", "nota"]
+    if manual.exists():
+        m = pd.read_csv(manual, keep_default_na=False)[["system", "item_id"] + cols]
+        df = df.merge(m, on=["system", "item_id"], how="left").fillna("")
+    else:
+        df[cols] = ""
+    df.to_csv(RES / "casos_divergentes.csv", index=False)
 
 
 # ---------------------------------------------------------------- RQ3
